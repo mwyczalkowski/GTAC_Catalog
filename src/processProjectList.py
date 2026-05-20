@@ -5,6 +5,7 @@
 import argparse
 import sys, os
 import pandas as pd
+from pathlib import Path
 
 pd.set_option("display.max_colwidth", 1000)
 
@@ -14,6 +15,7 @@ def eprint(*args, **kwargs):
     print(*args, file=sys.stderr, **kwargs)
 
 # https://stackoverflow.com/questions/800197/how-to-get-all-of-the-immediate-subdirectories-in-python
+# returns a list of all directories in this path
 def get_immediate_subdirectories(a_dir):
     return [name for name in os.listdir(a_dir)
             if os.path.isdir(os.path.join(a_dir, name))]
@@ -35,7 +37,6 @@ def getSamplemapProtocol(samplemapfn):
             return v[0]
         else:
             assert(f"Weird protocol in {samplemapfn}")
-
     else:
         return None
 
@@ -57,6 +58,10 @@ def guess_project_type(project_path):
     if (len(dirs) > 0 and os.path.isfile(f"{project_path}/{dirs[0]}/experiment.xenium")):
         return "Xenium"
 
+# Cell Ranger directories have filenames like H_YZ-NSCLC_Patient_8-MC1_5p-NSCLC8-CTL-B_5p.prod-cwl.10x_scRNA.tar.gz
+    if any(Path(project_path).glob(f"*.10x_scRNA.tar.gz")):
+        return "CellRanger"
+
 # if subdirs have file genome_accepted_hits.bam then we're of that type
 # not sure what type of analysis this is, exactly
     if (len(dirs) > 0):
@@ -73,7 +78,7 @@ def guess_project_type(project_path):
         if protocol: 
             return protocol
 
-        return "Samplemap"  # means that Samplemap.csv exists but does not have a Protocol column
+        return "Unspecified"  # means that Samplemap.csv exists but does not have a Protocol column
 
     return "Unknown"
 
@@ -107,7 +112,7 @@ def process_project(fn):
     newdf = []  # list of series
     for ix, r in df.iterrows():
         project_path = r['project_path'] 
-        print("Processing " + project_path)
+        eprint("Processing " + project_path)
         if not os.path.isdir(project_path):
             eprint(f"ERROR: {project_path} does not exist or is not a directory")
             continue

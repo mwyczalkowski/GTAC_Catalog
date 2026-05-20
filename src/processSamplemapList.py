@@ -261,10 +261,8 @@ if __name__ == "__main__":
     smdf = smdf.drop_duplicates()   # this accounts for Samplemap and Samplemap2 sometimes reporting same data
 
 
-    smdf = whitelist_filter(smdf, args.whitelist_fn)
-
-    eprint("After whitelist filter")
-    eprint(smdf)
+    if args.whitelist_fn:
+        smdf = whitelist_filter(smdf, args.whitelist_fn)
 
     smdf.to_csv(args.outfn, sep="\t", index=False)
     eprint(f"Written to {args.outfn}")
