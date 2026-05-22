@@ -8,7 +8,7 @@ IMAGE="mwyczalkowski/python3-util:20250130"
 
 ARGS=""
 
-VOLS="/home/m.wyczalkowski /storage1/fs1/m.wyczalkowski/Active/Primary/HTAN.backup"
+VOLS="/home/m.wyczalkowski /storage1/fs1/m.wyczalkowski/Active/Primary/HTAN.backup /storage1/fs1/m.wyczalkowski/Active/ProjectStorage/Analysis"
 
 
 bash $BIN $ARGS -r -M compute1 -I $IMAGE $VOLS

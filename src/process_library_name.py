@@ -68,6 +68,11 @@ def guess_library_name(path, protocol):
             print(f"fastq.gz library name lookup: {filename} -> Sample: {library_name}")
             return library_name
 
+        # Sometimes this doesn't match, e.g., pv-pkd-14755-rna.CACACTGTTG-ATTCCACACT.H3YVJDSXY_CACACTGTTG-ATTCCACACT_L001_R1.fastq.gz
+        # In that case, just take the first token delimited by period.  This may need to be modified since
+        library_name = filename.split('.')[0]
+        return library_name
+
     # genome_accepted_hits.bam
     # /storage1/fs1/m.wyczalkowski/Active/Primary/HTAN.backup/htcf.wustl.edu/files/mMgz7rXY/Li_s4794_MGI0090_Human/resl5e-14540-ct2-rna.GTCGGAGC-GGTTATAA/resl5e-14540-ct2-rna.GTCGGAGC-GGTTATAA.genome_accepted_hits.bam
     if filename.endswith(".genome_accepted_hits.bam"):
@@ -120,6 +125,11 @@ if __name__ == "__main__":
     if not args.retain_cols:
         # Also drop rows where _mergeB is right_only.  These are rows where a project is listed but no files were found
         df = df[df._mergeB != "right_only"]
+
+        # likewise drop rows where mergeB is left_only and mergeA is right_only.  These are files which were supposed to exist based on Samplemap but are not on disk
+        unfound = (df._mergeA == 'right_only') & (df._mergeB == 'left_only')
+        df = df[~unfound]
+
         df = df.drop(columns=["path_valid", "_mergeA", "_mergeB"])
 
     eprint(f"Writing to {args.outfn}")
