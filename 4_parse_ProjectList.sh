@@ -1,4 +1,4 @@
-DAT="dat/ProjectList.dat"
+DAT="curated_data/ProjectList.dat"
 OUT="dat/DownloadList.tsv"
 
 # Parse download project and add accompanying information

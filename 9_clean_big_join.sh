@@ -1,5 +1,5 @@
 
-IN="dat/BigJoin.tsv"
+IN="dat/BigJoin-md5.tsv"
 #IN="dat/BigJoin-dev.tsv"
 OUT="dat/storage1-GTAC-Catalog.tsv"
 LM="curated_data/LibraryMap.tsv"     # this is hand-curated

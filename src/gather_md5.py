@@ -59,12 +59,13 @@ def guess_inherited_md5(datapath):
 
 def process_dataset(infn, calculated_md5):
     df = pd.read_csv(infn, sep="\t", dtype=str, keep_default_na=False)
+    print_freq = 1000
 
     newdf = []  # list of series
     for ix, r in df.iterrows():
         datapath = r['path']
 
-        if ix % 100 == 0:
+        if ix % print_freq == 0:
             eprint(f"Processed {ix} rows")
 
         inherited_md5 = guess_inherited_md5(datapath)
@@ -101,7 +102,6 @@ if __name__ == "__main__":
         calcmd5 = calcmd5.rename(columns={"file_name" : "path"})
         if args.swap_rdcw:
             calcmd5['path'] = calcmd5['path'].str.replace("/rdcw/","/storage1/")
-        eprint(calcmd5)
     else:
         calcmd5 = None
 

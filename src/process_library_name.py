@@ -19,8 +19,20 @@
 #    11  files_of_interest   None
 #  * 12  _mergeB both
 
-# Columns with starts will be dropped
-
+#     1	path	/storage1/fs1/m.wyczalkowski/Active/Primary/HTAN.backup/MGI-globus/SR007824/CPT037958_0002Y1_de1/SMRTcell1/fail_reads/m84081_250603_210356_s2.fail_reads.unassigned.bam
+#     2	project_path	/storage1/fs1/m.wyczalkowski/Active/Primary/HTAN.backup/MGI-globus/SR007824/CPT037958_0002Y1_de1/SMRTcell1/fail_reads
+#     3	filename	m84081_250603_210356_s2.fail_reads.unassigned.bam
+#     4	filesize	44049798562
+#     5	project_name	SR007824
+#     6	library_name
+# *   7	path_valid
+# *   8	_mergeA	left_only
+#     9	project_type	PacBio
+#    10	samplemapPath	None
+#    11	files_of_interest	None
+# *  12	_mergeB	both
+# *  13	inherited_md5
+#    14	calculated_md5	d7058dfdb9844dbdf48e28d51c819665
 
 import argparse
 import sys, os, math, re
@@ -130,7 +142,8 @@ if __name__ == "__main__":
         unfound = (df._mergeA == 'right_only') & (df._mergeB == 'left_only')
         df = df[~unfound]
 
-        df = df.drop(columns=["path_valid", "_mergeA", "_mergeB"])
+        df = df.drop(columns=["path_valid", "_mergeA", "_mergeB", "inherited_md5"])
+        df = df.rename(columns={'calculated_md5': 'md5'})
 
     eprint(f"Writing to {args.outfn}")
     df.to_csv(args.outfn, sep="\t", index=False)

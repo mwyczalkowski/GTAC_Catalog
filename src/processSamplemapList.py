@@ -226,7 +226,6 @@ def whitelist_filter(df, whitelist_fn):
     # do whitelist filter like,
     # https://stackoverflow.com/questions/22392786/excluding-rows-from-a-pandas-dataframe-based-on-column-value-and-not-index-value
     mask = df['path'].isin(whitelist)
-    eprint(f'mask: {mask}')
     return df[~mask]
 
 
@@ -240,6 +239,12 @@ if __name__ == "__main__":
     parser.add_argument("infn", nargs='*', help="Samplemap.csv paths")
 
     args = parser.parse_args()
+
+    # check for whitelist existence early
+    if args.whitelist_fn:
+        if not os.path.isfile(args.whitelist_fn):
+            eprint("Error: {args.whitelist_fn} does not exist")
+            sys.exit(1)
 
     # We can provide paths to Samplemap.csv in one of two ways:
     # * as command line arguments (infn)
